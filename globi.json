@@ -20,9 +20,20 @@
           "resource": "Complete_References_List.csv",
           "columnReference": "referenceId"
         }
-      }],
+      },{
+        "columnReference": "sourceSpeciesId",
+        "reference": {
+          "resource": "species_codes_and_taxonomy.csv",
+          "columnReference": "sourceSpeciesId"
+        }},{
+        "columnReference": "targetSpeciesId",
+        "reference": {
+          "resource": "species_codes_and_taxonomy.csv",
+          "columnReference": "targetSpeciesId"
+        }}
+      ],
       "columns" : [ {
-        "name" : "sourceTaxonId",
+        "name" : "sourceSpeciesId",
         "titles" : "sourceTaxonId",
         "datatype" : "string"
       }, {
@@ -38,7 +49,7 @@
         "titles" : "interactionTypeName",
         "datatype" : "string"
       }, {
-        "name" : "targetTaxonId",
+        "name" : "targetSpeciesId",
         "titles" : "targetTaxonId",
         "datatype" : "string"
       }, {
@@ -92,6 +103,104 @@
         "titles" : "referenceCitation",
         "datatype" : "string"
       }]
+    }
+  }, {
+    "@context" : [ "http://www.w3.org/ns/csvw", {
+      "@language" : "en"
+    } ],
+    "rdfs:comment" : [ "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/" ],
+    "url" : "species_codes_and_taxonomy.csv",
+    "dcterms:bibliographicCitation" : "Maiorano, L., Montemaggiori, A., Ficetola, G.F., O’Connor, L. & Thuiller, W. (2020), Data from: Tetra-EU 1.0: a species-level trophic meta-web of European tetrapods, Dryad, Dataset, https://doi.org/10.5061/dryad.jm63xsj7b hash://md5/40b3d2de829d5f6d98ab71b0b5aa87fd",
+    "delimiter" : ";",
+    "headerRowCount" : 1,
+    "null" : [ "" ],
+    "tableSchema" : {
+      "primaryKey": "sourceSpeciesId",
+      "columns" : [ {
+        "name" : "sourceSpeciesId",
+        "titles" : "Species ID",
+        "datatype" : "string"
+      }, {
+        "name" : "sourceTaxonId",
+        "titles" : "ITIS code",
+        "datatype" : {
+           "base": "string",
+           "valueUrl" : "ITIS:{sourceTaxonId}" 
+        }
+      }, {
+        "name" : "Catalogue of Life",
+        "titles" : "Catalogue of Life",
+        "datatype" : "string"
+      }, {
+        "name" : "sourceTaxonClassName",
+        "titles" : "Class",
+        "datatype" : "string"
+      }, {
+        "name" : "sourceTaxonOrderName",
+        "titles" : "Order",
+        "datatype" : "string"
+      }, {
+        "name" : "sourceTaxonFamilyName",
+        "titles" : "Family",
+        "datatype" : "string"
+      }, {
+        "name" : "sourceTaxonSpeciesName",
+        "titles" : "Species",
+        "datatype" : "string"
+      }, {
+        "name" : "sourceTaxonAuthorship",
+        "titles" : "Author",
+        "datatype" : "string"
+      } ]
+    }
+  },  {
+    "@context" : [ "http://www.w3.org/ns/csvw", {
+      "@language" : "en"
+    } ],
+    "rdfs:comment" : [ "inspired by https://www.w3.org/TR/2015/REC-tabular-data-model-20151217/" ],
+    "url" : "species_codes_and_taxonomy.csv",
+    "dcterms:bibliographicCitation" : "Maiorano, L., Montemaggiori, A., Ficetola, G.F., O’Connor, L. & Thuiller, W. (2020), Data from: Tetra-EU 1.0: a species-level trophic meta-web of European tetrapods, Dryad, Dataset, https://doi.org/10.5061/dryad.jm63xsj7b hash://md5/40b3d2de829d5f6d98ab71b0b5aa87fd",
+    "delimiter" : ";",
+    "headerRowCount" : 1,
+    "null" : [ "" ],
+    "tableSchema" : {
+      "primaryKey": "targetSpeciesId",
+      "columns" : [ {
+        "name" : "targetSpeciesId",
+        "titles" : "Species ID",
+        "datatype" : "string"
+      }, {
+        "name" : "targetTaxonId",
+        "titles" : "ITIS code",
+        "datatype" : {
+           "base": "string",
+           "valueUrl" : "ITIS:{sourceTaxonId}" 
+        }
+      }, {
+        "name" : "Catalogue of Life",
+        "titles" : "Catalogue of Life",
+        "datatype" : "string"
+      }, {
+        "name" : "targetTaxonClassName",
+        "titles" : "Class",
+        "datatype" : "string"
+      }, {
+        "name" : "targetTaxonOrderName",
+        "titles" : "Order",
+        "datatype" : "string"
+      }, {
+        "name" : "targetTaxonFamilyName",
+        "titles" : "Family",
+        "datatype" : "string"
+      }, {
+        "name" : "targetTaxonSpeciesName",
+        "titles" : "Species",
+        "datatype" : "string"
+      }, {
+        "name" : "targetTaxonAuthorship",
+        "titles" : "Author",
+        "datatype" : "string"
+      } ]
     }
   } ]
 }
